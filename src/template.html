@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI engineer prep tracker</title>
+<meta name="claude:search" content="A personal study tracker for AI engineer interview preparation. Each topic can be marked to do, in progress or done, with notes, search, filters for in-demand skills, progress bars for every section and backups exported to a file. A clean white page with serif headings and ultramarine progress bars. Also called a learning checklist, study roadmap or syllabus tracker.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d2bd8'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf4);--mute:light-dark(#585d6e,#a4a7bb);--line:light-dark(#e2e4eb,#262a3d);--panel:light-dark(#f4f5f9,#14172a);--acc:light-dark(#1d2bd8,#929bff);--soft:light-dark(#e6e9ff,#232a66);--on:light-dark(#ffffff,#0d0e18);--hot:light-dark(#b33f00,#ffa66b);--hotbg:light-dark(#fff0e6,#33200f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:8px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+h1,h2{font-family:Spectral,Georgia,"Times New Roman",serif;font-weight:500;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.6vw,50px)}
+h2{font-size:clamp(26px,3vw,34px)}
+a{color:var(--acc)}
+.top{padding:clamp(28px,4vw,56px) 0 22px}
+.sub{color:var(--mute);margin:10px 0 0;max-width:64ch}
+.note{font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 20px;margin:26px 0 14px}
+.figs b{display:block;font:500 clamp(32px,4.2vw,48px)/1 Spectral,Georgia,serif}
+.figs span{color:var(--mute);font-size:14px}
+#fDone{color:var(--acc)}
+#fHot{color:var(--hot)}
+@media(max-width:900px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bar{display:flex;height:8px;background:var(--panel);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.bar i+i{background:var(--soft)}
+.bar.big{height:12px}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 8px;align-items:center}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps li+li::before{content:"→";color:var(--mute)}
+.steps a{display:grid;gap:4px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;font-weight:500;min-width:150px}
+.steps a:hover{border-color:var(--acc)}
+.steps small{color:var(--mute);font-weight:400;font-size:13px}
+.steps .bar{height:5px}
+.daily{margin:14px 0 0;color:var(--mute);font-size:15px}
+.market{margin:20px 0 0;border:1px solid var(--line);border-left:3px solid var(--hot);border-radius:12px;padding:0 16px;max-width:860px}
+.market summary{font-weight:500;color:var(--hot)}
+.market ul{margin:0 0 10px;padding-left:20px}
+.market li{margin:6px 0}
+.market .row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:0 0 14px}
+.tools{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);z-index:5}
+@media(min-width:900px){.tools{position:sticky;top:0}}
+.tools .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0 8px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+#q{flex:1 1 220px;min-height:44px}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;opacity:0}
+.vh:focus-visible+.btn{outline:2px solid var(--acc);outline-offset:2px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:42px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.chip[aria-pressed=true]{background:var(--soft);border-color:var(--acc);color:var(--acc)}
+.chip.hotc[aria-pressed=true]{background:var(--hotbg);border-color:var(--hot);color:var(--hot)}
+.scroll{overflow-x:auto}
+.links{display:flex;gap:6px;padding:2px 0 12px}
+.links a{flex:none;font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+.links a:hover{border-color:var(--acc)}
+.links b{font-weight:600;color:var(--acc)}
+.sec{padding:clamp(30px,4vw,52px) 0 clamp(18px,3vw,30px);border-bottom:1px solid var(--line)}
+.sechead{display:grid;gap:8px;margin-bottom:14px}
+.blurb{margin:0;color:var(--mute);max-width:70ch}
+.secstat{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.items{list-style:none;margin:0;padding:0}
+.it{border-top:1px solid var(--line)}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"d s";gap:4px 18px;align-items:start;padding:6px 0}
+.line details{grid-area:d}
+.st{grid-area:s;display:inline-flex;align-self:start;margin-top:3px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.st button{border:0;border-radius:0;font-size:14px;padding:0 12px;min-height:40px}
+.st button+button{border-left:1px solid var(--line)}
+.st [data-set=todo][aria-pressed=true]{background:var(--panel)}
+.st [data-set=doing][aria-pressed=true]{background:var(--soft);color:var(--acc);font-weight:600}
+.st [data-set=done][aria-pressed=true]{background:var(--acc);color:var(--on);font-weight:600}
+@media(max-width:640px){.line{grid-template-columns:minmax(0,1fr);grid-template-areas:"d" "s";padding-bottom:12px}.st{justify-self:start}}
+summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:9px 0;min-height:44px}
+summary::-webkit-details-marker{display:none}
+.line summary::before,.market summary::before{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);margin:0 4px 0 2px;transition:transform .15s}
+.line details[open]>summary::before,.market[open]>summary::before{transform:rotate(45deg)}
+.t{font-weight:500;font-size:17px}
+.it[data-s=done] .t{color:var(--mute)}
+.it[data-s=doing] .t{color:var(--acc)}
+.meta{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font-size:13px;line-height:1.5;padding:0 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.tag.must{border-color:var(--acc);color:var(--acc)}
+.tag.gap{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.tag.mine{border-style:dashed}
+.tag.hot{background:var(--hotbg);border-color:var(--hot);color:var(--hot)}
+.why{margin:4px 0 12px;padding:8px 12px;border-left:3px solid var(--hot);background:var(--hotbg);border-radius:0 8px 8px 0}
+.why b{color:var(--hot);font-weight:600}
+.h{font-size:13px;color:var(--mute)}
+.body{padding:0 0 14px 22px;max-width:110ch}
+.body>p,.body>textarea{max-width:80ch}
+.pts{margin:2px 0 10px;padding-left:18px}
+.pts li{margin:5px 0}
+.notes{columns:2 320px;column-gap:32px;margin:2px 0 12px}
+.grp{break-inside:avoid;margin:0 0 14px;padding-left:12px;border-left:2px solid var(--line)}
+.grp h3{font:600 15px/1.35 Inter,system-ui,"Segoe UI",Roboto,sans-serif;color:var(--acc);margin:0 0 4px}
+.grp ul{margin:0;padding-left:18px;font-size:15px;line-height:1.5;list-style:disc}
+.grp li{margin:3px 0}
+.grp li::marker{color:var(--mute)}
+.grp b{font-weight:600}
+code{font:.9em/1.4 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:0 4px;overflow-wrap:anywhere}
+.ask{margin:0 0 10px}
+.res{margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.nl{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+textarea{width:100%;resize:vertical;min-height:64px}
+.when{font-size:13px;color:var(--mute);margin:6px 0 0}
+.when:empty{display:none}
+.ghost{background:transparent}
+.add{margin-top:12px}
+.add summary{color:var(--acc);font-size:15px;padding:6px 0}
+.addf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 0 6px}
+.addf input{flex:1 1 240px;min-height:44px}
+.addf select{min-height:44px}
+#empty{padding:48px 0;color:var(--mute)}
+.loading{padding:40px 0;color:var(--mute)}
+.data{padding:clamp(30px,4vw,52px) 0 72px;background:var(--panel)}
+.data p{max-width:70ch}
+.data .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.warn{background:var(--soft);padding:10px 14px;border-radius:10px}
+.small{font-size:14px;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 6px 6px 16px;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);z-index:9;box-shadow:0 8px 28px rgb(0 0 0 / .28)}
+#toast span{overflow-wrap:anywhere}
+#toast button{background:transparent;color:inherit;border-color:currentColor;flex:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>AI engineer prep tracker</h1>
+    <p class="sub">Mark each topic as you learn it. Open a topic to see what to know, a question to test yourself, links and your notes. Progress is saved in this browser on this laptop.</p>
+    <p class="sub note" id="seedNote" hidden>LangChain, LangGraph, CrewAI and n8n start as done, because you said you had covered them.</p>
+    <div class="figs">
+      <div><b id="fDone">0</b><span>done of <span id="fTotal">0</span> topics</span></div>
+      <div><b id="fDoing">0</b><span>in progress</span></div>
+      <div><b id="fMust">0</b><span>must-know topics left</span></div>
+      <div><b id="fHot">0</b><span>in-demand topics left</span></div>
+      <div><b id="fHours">0</b><span>hours left, roughly</span></div>
+    </div>
+    <div class="bar big" id="bAll"><i></i><i></i></div>
+    <ol class="steps" aria-label="Suggested order">
+      <li><a href="#s-ml" data-step="ml dl nlp math">Fundamentals<small></small><span class="bar"><i></i><i></i></span></a></li>
+      <li><a href="#s-infer" data-step="infer train">LLM internals<small></small><span class="bar"><i></i><i></i></span></a></li>
+      <li><a href="#s-rag" data-step="rag evals agents prompt">RAG, evals and agents<small></small><span class="bar"><i></i><i></i></span></a></li>
+      <li><a href="#s-prod" data-step="prod safety">Production and safety<small></small><span class="bar"><i></i><i></i></span></a></li>
+    </ol>
+    <p class="daily">Every day: 1–2 <a href="#s-dsa">DSA problems</a>. Alongside: <a href="#s-build">build from scratch</a>, <a href="#s-tools">frameworks and tools</a>, <a href="#s-papers">papers</a> and <a href="#s-career">career prep</a>.</p>
+    <details class="market" id="market" hidden>
+      <summary>What employers are asking for now</summary>
+      <ul id="mList"></ul>
+      <div class="row"><button type="button" id="mShow">Show only in-demand topics</button><span class="small" id="mNote"></span></div>
+    </details>
+  </div>
+</header>
+<nav class="tools" aria-label="Filters and sections">
+  <div class="wrap">
+    <div class="row">
+      <input id="q" type="search" placeholder="Search topics, e.g. KV cache" aria-label="Search topics" autocomplete="off">
+      <div class="seg" id="fStatus" role="group" aria-label="Show topics by status">
+        <button type="button" data-v="all">All</button><button type="button" data-v="todo">To do</button><button type="button" data-v="doing">In progress</button><button type="button" data-v="done">Done</button>
+      </div>
+      <div class="seg" id="fLevel" role="group" aria-label="Show topics by level">
+        <button type="button" data-v="all">Any level</button><button type="button" data-v="must">Must</button><button type="button" data-v="should">Should</button><button type="button" data-v="bonus">Bonus</button>
+      </div>
+      <button id="hotBtn" class="chip hotc" type="button" aria-pressed="false">Only in demand</button>
+      <button id="gapBtn" class="chip" type="button" aria-pressed="false">Only my gaps</button>
+      <button id="openAll" type="button">Expand all</button>
+    </div>
+    <div class="scroll links" id="links"></div>
+  </div>
+</nav>
+<main id="list"><p class="wrap loading">Loading topics…</p></main>
+<section class="data">
+  <div class="wrap">
+    <h2>Your data</h2>
+    <p>Your statuses, notes and own topics are saved in this browser's local storage, on this laptop only. Clearing browsing data or using a private window loses them, so export a backup now and then.</p>
+    <p class="warn" id="warn" hidden>This browser is blocking storage, so progress will be lost when you close the page. Export a backup to keep it.</p>
+    <div class="row">
+      <button id="exp" type="button">Export backup</button>
+      <input id="imp" type="file" accept=".json,application/json" class="vh">
+      <label class="btn" for="imp">Import backup</label>
+      <button id="reset" type="button" class="ghost">Reset all progress</button>
+      <span id="rc" hidden>Clear every status, note and own topic? <button id="rcYes" type="button">Yes, reset</button> <button id="rcNo" type="button">Cancel</button></span>
+    </div>
+    <p id="saved" class="small"></p>
+  </div>
+</section>
+<div id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button id="undo" type="button">Undo</button></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const KEY = 'aiTracker.v1', UIKEY = 'aiTracker.ui.v1';
+const LABEL = { todo: 'To do', doing: 'In progress', done: 'Done' };
+const LV = { must: 'Must', should: 'Should', bonus: 'Bonus' };
+const D = JSON.parse(document.getElementById('data').textContent);
+const SECS = D.sections;
+const KEYS = new Set(SECS.map(s => s.key));
+const $ = s => document.querySelector(s);
+const list = $('#list');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const fmtDate = s => { const p = String(s || '').split('-').map(Number); return p.length === 3 && p[0] ? new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : ''; };
+const fmtH = h => (Math.round((+h || 0) * 10) / 10) + ' h';
+const num = n => Math.round(n).toLocaleString();
+const clone = o => JSON.parse(JSON.stringify(o || {}));
+
+let storeOK = true;
+try { localStorage.setItem('aiTracker.test', '1'); localStorage.removeItem('aiTracker.test'); } catch (e) { storeOK = false; }
+
+const clean = j => {
+  const out = { v: 1, items: {}, custom: [] };
+  if (j && j.items && typeof j.items === 'object' && !Array.isArray(j.items)) {
+    for (const [id, r] of Object.entries(j.items)) {
+      if (!r || typeof r !== 'object') continue;
+      const o = {};
+      if (r.s === 'doing' || r.s === 'done') o.s = r.s;
+      if (typeof r.n === 'string' && r.n) o.n = r.n.slice(0, 5000);
+      if (typeof r.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.d)) o.d = r.d;
+      if (Object.keys(o).length) out.items[String(id).slice(0, 80)] = o;
+    }
+  }
+  if (j && Array.isArray(j.custom)) {
+    for (const c of j.custom) {
+      if (c && typeof c.id === 'string' && KEYS.has(c.sec) && typeof c.t === 'string' && c.t.trim()) out.custom.push({ id: c.id.slice(0, 60), sec: c.sec, t: c.t.slice(0, 120), lv: LV[c.lv] ? c.lv : 'should' });
+    }
+  }
+  if (j && typeof j.u === 'number') out.u = j.u;
+  return out;
+};
+const fresh = () => { const s = { v: 1, items: {}, custom: [] }; for (const [id, st] of Object.entries(D.seed || {})) s.items[id] = { s: st }; return s; };
+const load = () => {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { s = null; }
+  return s && typeof s === 'object' && !Array.isArray(s) ? clean(s) : fresh();
+};
+let state = load();
+
+const ui = { status: 'all', level: 'all', gaps: false, hot: false, q: '' };
+try {
+  const u = JSON.parse(localStorage.getItem(UIKEY) || '{}');
+  if (u && typeof u === 'object') { if (u.status === 'all' || LABEL[u.status]) ui.status = u.status; if (u.level === 'all' || LV[u.level]) ui.level = u.level; ui.gaps = !!u.gaps; ui.hot = !!u.hot; }
+} catch (e) {}
+const saveUI = () => { try { localStorage.setItem(UIKEY, JSON.stringify({ status: ui.status, level: ui.level, gaps: ui.gaps, hot: ui.hot })); } catch (e) {} };
+
+const showSaved = () => {
+  $('#warn').hidden = storeOK;
+  if (!storeOK) { $('#saved').textContent = 'Not saved: storage is blocked in this browser.'; return; }
+  if (state.u) { const d = new Date(state.u); $('#saved').textContent = 'Last saved ' + d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) + ' at ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  else $('#saved').textContent = 'Nothing changed yet.';
+};
+const save = () => {
+  state.v = 1; state.u = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(state)); storeOK = true; } catch (e) { storeOK = false; }
+  $('#seedNote').hidden = true;
+  showSaved();
+};
+
+const BY = new Map();
+for (const s of SECS) for (const it of s.items) { it.sec = s.key; BY.set(it.id, it); }
+const mine = c => ({ id: c.id, title: c.t, level: LV[c.lv] ? c.lv : 'should', points: [], ask: '', resources: [], hours: 1, gap: false, sec: c.sec, mine: true });
+const itemsOf = s => s.items.concat(state.custom.filter(c => c.sec === s.key).map(mine));
+const find = id => { if (BY.has(id)) return BY.get(id); const c = state.custom.find(x => x.id === id); return c ? mine(c) : null; };
+const hayCache = new Map();
+const flat = p => typeof p === 'string' ? p : [p.h].concat(p.b || []).join(' ');
+const hay = it => { let h = hayCache.get(it.id); if (h == null) { h = [it.title].concat((it.points || []).map(flat), it.ask || '', it.why || '').join(' ').replace(/`|\*\*/g, '').toLowerCase(); if (!it.mine) hayCache.set(it.id, h); } return h; };
+const md = s => {
+  const codes = [];
+  return esc(s).replace(/`([^`]*)`/g, (m, c) => { codes.push(c); return '\u0000' + (codes.length - 1) + '\u0000'; })
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/\u0000(\d+)\u0000/g, (m, i) => '<code>' + codes[+i] + '</code>');
+};
+const notesHTML = pts => {
+  if (!pts || !pts.length) return '';
+  const loose = pts.filter(p => typeof p === 'string'), groups = pts.filter(p => p && typeof p === 'object' && p.h);
+  return (groups.length ? '<div class="notes">' + groups.map(g => '<div class="grp"><h3>' + md(g.h) + '</h3><ul>' + (g.b || []).map(x => '<li>' + md(x) + '</li>').join('') + '</ul></div>').join('') + '</div>' : '')
+    + (loose.length ? '<ul class="pts">' + loose.map(p => '<li>' + md(p) + '</li>').join('') + '</ul>' : '');
+};
+const stOf = id => { const r = state.items[id]; return r && (r.s === 'doing' || r.s === 'done') ? r.s : 'todo'; };
+
+const tags = it => '<span class="tag' + (it.level === 'must' ? ' must' : '') + '">' + LV[it.level] + '</span>' + (it.hot ? '<span class="tag hot">In demand</span>' : '') + (it.gap ? '<span class="tag gap">Your gap</span>' : '') + (it.mine ? '<span class="tag mine">Yours</span>' : '');
+const links = it => { const r = (it.resources || []).filter(x => x && /^https:\/\//.test(x.url)); return r.length ? '<p class="res">' + r.map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title || x.url) + '</a>').join('') + '</p>' : ''; };
+const itemHTML = it => {
+  const st = stOf(it.id), rec = state.items[it.id] || {}, id = esc(it.id);
+  return '<li class="it" data-id="' + id + '" data-s="' + st + '"><div class="line"><details><summary><span class="t">' + esc(it.title) + '</span><span class="meta">' + tags(it) + '<span class="h">' + fmtH(it.hours) + '</span></span></summary><div class="body">'
+    + (it.hot && it.why ? '<p class="why"><b>Why it is in demand:</b> ' + esc(it.why) + '</p>' : '')
+    + notesHTML(it.points)
+    + (it.ask ? '<p class="ask"><b>Test yourself:</b> ' + esc(it.ask) + '</p>' : '')
+    + links(it)
+    + '<label class="nl" for="n-' + id + '">Your notes</label><textarea id="n-' + id + '" data-note="' + id + '" rows="2" placeholder="What you learned, links, open questions">' + esc(rec.n || '') + '</textarea>'
+    + '<p class="when">' + (st === 'done' && rec.d ? 'Done on ' + esc(fmtDate(rec.d)) : '') + '</p>'
+    + (it.mine ? '<button type="button" class="ghost" data-rm="' + id + '">Remove this topic</button>' : '')
+    + '</div></details><div class="st" role="group" aria-label="Status">'
+    + ['todo', 'doing', 'done'].map(v => '<button type="button" data-set="' + v + '" aria-pressed="' + (st === v) + '">' + LABEL[v] + '</button>').join('')
+    + '</div></div></li>';
+};
+const secHTML = s => '<section class="sec" id="s-' + esc(s.key) + '"><div class="wrap"><div class="sechead"><h2>' + esc(s.title) + '</h2>'
+  + (s.blurb ? '<p class="blurb">' + esc(s.blurb) + '</p>' : '')
+  + '<p class="secstat" data-stat="' + esc(s.key) + '"></p><div class="bar" data-bar="' + esc(s.key) + '"><i></i><i></i></div></div>'
+  + '<ul class="items" data-items="' + esc(s.key) + '">' + itemsOf(s).map(itemHTML).join('') + '</ul>'
+  + '<details class="add"><summary>Add your own topic to this section</summary><form class="addf" data-sec="' + esc(s.key) + '">'
+  + '<label class="vh" for="add-' + esc(s.key) + '">Topic name</label><input id="add-' + esc(s.key) + '" name="t" required maxlength="120" placeholder="Topic name">'
+  + '<label class="vh" for="lv-' + esc(s.key) + '">Level</label><select id="lv-' + esc(s.key) + '" name="lv"><option value="must">Must</option><option value="should" selected>Should</option><option value="bonus">Bonus</option></select>'
+  + '<button type="submit">Add topic</button></form></details></div></section>';
+
+let rows = new Map();
+const stat = items => {
+  const o = { n: items.length, done: 0, doing: 0, h: 0, mustLeft: 0, hotLeft: 0 };
+  for (const it of items) {
+    const s = stOf(it.id);
+    if (s === 'done') o.done++; else { o.h += +it.hours || 0; if (s === 'doing') o.doing++; if (it.level === 'must') o.mustLeft++; if (it.hot) o.hotLeft++; }
+  }
+  return o;
+};
+const setBar = (el, o) => { if (!el) return; el.children[0].style.width = (o.n ? o.done / o.n * 100 : 0) + '%'; el.children[1].style.width = (o.n ? o.doing / o.n * 100 : 0) + '%'; };
+const refresh = () => {
+  const all = [];
+  for (const s of SECS) {
+    const its = itemsOf(s); all.push(...its);
+    const o = stat(its);
+    const p = list.querySelector('[data-stat="' + s.key + '"]');
+    if (p) p.textContent = o.done + ' of ' + o.n + ' done · ' + o.doing + ' in progress · about ' + num(o.h) + ' h left';
+    setBar(list.querySelector('[data-bar="' + s.key + '"]'), o);
+    const l = document.querySelector('[data-link="' + s.key + '"] b');
+    if (l) l.textContent = o.done + '/' + o.n;
+  }
+  const o = stat(all);
+  $('#fDone').textContent = num(o.done); $('#fTotal').textContent = num(o.n); $('#fDoing').textContent = num(o.doing);
+  $('#fMust').textContent = num(o.mustLeft); $('#fHot').textContent = num(o.hotLeft); $('#fHours').textContent = num(o.h);
+  setBar($('#bAll'), o);
+  for (const a of document.querySelectorAll('[data-step]')) {
+    const keys = a.dataset.step.split(' ');
+    const so = stat(SECS.filter(s => keys.includes(s.key)).flatMap(itemsOf));
+    a.querySelector('small').textContent = so.done + ' of ' + so.n + ' done';
+    setBar(a.querySelector('.bar'), so);
+  }
+};
+const applyFilter = () => {
+  const q = ui.q.trim().toLowerCase();
+  let shown = 0;
+  for (const s of SECS) {
+    let c = 0;
+    for (const it of itemsOf(s)) {
+      const st = stOf(it.id);
+      const ok = (ui.status === 'all' || ui.status === st) && (ui.level === 'all' || ui.level === it.level) && (!ui.gaps || it.gap) && (!ui.hot || it.hot) && (!q || hay(it).includes(q));
+      const li = rows.get(it.id);
+      if (li) li.hidden = !ok;
+      if (ok) c++;
+    }
+    const se = document.getElementById('s-' + s.key);
+    if (se) se.hidden = c === 0;
+    shown += c;
+  }
+  const e = $('#empty'); if (e) e.hidden = shown > 0;
+};
+const render = () => {
+  list.innerHTML = SECS.map(secHTML).join('') + '<p id="empty" class="wrap" hidden>No topics match. Clear the search or change the filters.</p>';
+  rows = new Map();
+  for (const li of list.querySelectorAll('li.it')) rows.set(li.dataset.id, li);
+  $('#links').innerHTML = SECS.map(s => '<a href="#s-' + esc(s.key) + '" data-link="' + esc(s.key) + '">' + esc(s.short || s.title) + ' <b></b></a>').join('');
+  refresh(); applyFilter();
+};
+const paint = id => {
+  const li = rows.get(id); if (!li) return;
+  const st = stOf(id), r = state.items[id] || {};
+  li.dataset.s = st;
+  for (const b of li.querySelectorAll('[data-set]')) b.setAttribute('aria-pressed', String(b.dataset.set === st));
+  const w = li.querySelector('.when'); if (w) w.textContent = st === 'done' && r.d ? 'Done on ' + fmtDate(r.d) : '';
+  const ta = li.querySelector('textarea'); if (ta && document.activeElement !== ta) ta.value = r.n || '';
+};
+
+let tT = 0, undoFn = null;
+const toast = (msg, undo) => {
+  $('#toastMsg').textContent = msg; undoFn = undo || null; $('#undo').hidden = !undo; $('#toast').hidden = false;
+  clearTimeout(tT); tT = setTimeout(() => { $('#toast').hidden = true; undoFn = null; }, 6000);
+};
+$('#undo').addEventListener('click', () => { const f = undoFn; undoFn = null; $('#toast').hidden = true; if (f) f(); });
+
+const put = (id, rec) => { if (rec && Object.keys(rec).length) state.items[id] = rec; else delete state.items[id]; };
+let fT = 0;
+const later = () => { clearTimeout(fT); fT = setTimeout(applyFilter, 700); };
+const setStatus = (id, v) => {
+  if (stOf(id) === v) return;
+  const prev = clone(state.items[id]), rec = clone(state.items[id]);
+  if (v === 'todo') delete rec.s; else rec.s = v;
+  if (v === 'done') rec.d = today(); else delete rec.d;
+  put(id, rec); save(); paint(id); refresh(); later();
+  const it = find(id);
+  const verb = { todo: 'Moved back to to do', doing: 'Marked in progress', done: 'Marked done' }[v];
+  toast(verb + ': ' + (it ? it.title : 'topic'), () => { put(id, prev); save(); paint(id); refresh(); applyFilter(); });
+};
+const removeMine = (id, quiet) => {
+  const i = state.custom.findIndex(c => c.id === id); if (i < 0) return;
+  const c = state.custom[i], rec = clone(state.items[id]);
+  state.custom.splice(i, 1); delete state.items[id]; save();
+  const li = rows.get(id); if (li) li.remove(); rows.delete(id);
+  refresh(); applyFilter();
+  if (!quiet) toast('Removed: ' + c.t, () => { state.custom.splice(i, 0, c); put(id, rec); save(); render(); });
+};
+
+list.addEventListener('click', e => {
+  const b = e.target.closest('[data-set]');
+  if (b) { const li = b.closest('li.it'); if (li) setStatus(li.dataset.id, b.dataset.set); return; }
+  const r = e.target.closest('[data-rm]');
+  if (r) removeMine(r.dataset.rm);
+});
+const noteT = new Map();
+list.addEventListener('input', e => {
+  const ta = e.target.closest('textarea[data-note]'); if (!ta) return;
+  const id = ta.dataset.note;
+  clearTimeout(noteT.get(id));
+  noteT.set(id, setTimeout(() => { const rec = clone(state.items[id]); if (ta.value.trim()) rec.n = ta.value; else delete rec.n; put(id, rec); save(); }, 400));
+});
+list.addEventListener('submit', e => {
+  const f = e.target.closest('form.addf'); if (!f) return;
+  e.preventDefault();
+  const t = f.elements.t.value.trim(); if (!t) return;
+  const c = { id: 'my-' + Date.now().toString(36), sec: f.dataset.sec, t: t.slice(0, 120), lv: f.elements.lv.value };
+  state.custom.push(c); save();
+  const ul = list.querySelector('[data-items="' + f.dataset.sec + '"]');
+  ul.insertAdjacentHTML('beforeend', itemHTML(mine(c)));
+  rows.set(c.id, ul.lastElementChild);
+  f.elements.t.value = '';
+  refresh(); applyFilter();
+  toast('Added: ' + c.t, () => removeMine(c.id, true));
+});
+
+const seg = (sel, key) => {
+  const g = $(sel);
+  const sync = () => { for (const b of g.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.v === ui[key])); };
+  g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui[key] = b.dataset.v; sync(); saveUI(); applyFilter(); });
+  sync();
+};
+seg('#fStatus', 'status'); seg('#fLevel', 'level');
+const gapBtn = $('#gapBtn');
+const syncGap = () => gapBtn.setAttribute('aria-pressed', String(ui.gaps));
+gapBtn.addEventListener('click', () => { ui.gaps = !ui.gaps; syncGap(); saveUI(); applyFilter(); });
+syncGap();
+const hotBtn = $('#hotBtn');
+const syncHot = () => { hotBtn.setAttribute('aria-pressed', String(ui.hot)); $('#mShow').textContent = ui.hot ? 'Show all topics again' : 'Show only in-demand topics'; };
+hotBtn.addEventListener('click', () => { ui.hot = !ui.hot; syncHot(); saveUI(); applyFilter(); });
+$('#mShow').addEventListener('click', () => { ui.hot = !ui.hot; syncHot(); saveUI(); applyFilter(); if (ui.hot) $('#list').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+syncHot();
+const M = D.market;
+if (M && Array.isArray(M.summary) && M.summary.length) {
+  $('#mList').innerHTML = M.summary.map(x => '<li>' + esc(x) + '</li>').join('');
+  $('#mNote').textContent = 'From 2025–2026 job posts, industry reports and interview write-ups' + (M.as_of ? ', checked ' + fmtDate(M.as_of) : '') + '.';
+  $('#market').hidden = false;
+}
+let qT = 0;
+$('#q').addEventListener('input', e => { clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => { ui.q = v; applyFilter(); }, 120); });
+let allOpen = false;
+$('#openAll').addEventListener('click', () => {
+  allOpen = !allOpen;
+  for (const d of list.querySelectorAll('li.it:not([hidden]) details')) d.open = allOpen;
+  $('#openAll').textContent = allOpen ? 'Collapse all' : 'Expand all';
+});
+
+$('#exp').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(Object.assign({ app: 'ai-engineer-tracker', exported: new Date().toISOString() }, state), null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'ai-engineer-tracker-backup-' + today() + '.json';
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  toast('Backup file saved to your downloads');
+});
+$('#imp').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const j = JSON.parse(r.result);
+      if (!j || typeof j.items !== 'object') throw new Error('not a backup');
+      const prev = state; state = clean(j); save(); render();
+      toast('Backup imported', () => { state = prev; save(); render(); });
+    } catch (err) { toast('That file is not a tracker backup'); }
+  };
+  r.readAsText(f); e.target.value = '';
+});
+$('#reset').addEventListener('click', () => { $('#rc').hidden = false; $('#reset').hidden = true; $('#rcNo').focus(); });
+$('#rcNo').addEventListener('click', () => { $('#rc').hidden = true; $('#reset').hidden = false; });
+$('#rcYes').addEventListener('click', () => {
+  const prev = state; state = { v: 1, items: {}, custom: [] }; save(); render();
+  $('#rc').hidden = true; $('#reset').hidden = false;
+  toast('All progress cleared', () => { state = prev; save(); render(); });
+});
+window.addEventListener('storage', e => { if (e.key === KEY) { state = load(); render(); showSaved(); } });
+
+const tb = document.querySelector('.tools');
+const wide = window.matchMedia('(min-width: 900px)');
+const padTop = () => { document.documentElement.style.scrollPaddingTop = (wide.matches ? tb.offsetHeight + 8 : 8) + 'px'; };
+const toolsObserver = new ResizeObserver(padTop);
+toolsObserver.observe(tb);
+
+render();
+$('#seedNote').hidden = !!state.u || !Object.keys(D.seed || {}).some(id => BY.has(id));
+showSaved();
+}
+</script>
+</body>
+</html>
